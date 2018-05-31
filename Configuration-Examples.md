@@ -10,3 +10,15 @@ To configure your prototypes, set `frame-workflow-prototype-alist` variable usin
                                            (quote emacs-lisp-mode))
                  :actions nil)
 ```
+
+## Workspace for the web browser (EXWM)
+
+This workspace automatically starts Firefox when it is created.
+
+```emacs-lisp
+(web :init-form
+          (progn
+            (start-process-shell-command "firefox" nil "firefox")
+            (delete-other-windows)
+            nil))
+```
