@@ -1,1 +1,12 @@
-Add examples of prototypes
+# Prototypes
+
+To configure your prototypes, set `frame-workflow-prototype-alist` variable using the customization interface or using `setq`. 
+
+## Writing Emacs Lisp code (with frame-purpose)
+
+```emacs-lisp
+(emacs-lisp :make-frame-function
+                 (frame-purpose-make-frame :modes
+                                           (quote emacs-lisp-mode))
+                 :actions nil)
+```
