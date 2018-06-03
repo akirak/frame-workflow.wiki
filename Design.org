@@ -3,8 +3,8 @@ The goal of frame-workflow is to provide a framework to make your work (or possi
 
 This section describes features frame-workflow needs to implement to achieve the goal. It does not mean the current version has all of the features listed in here, but they will be implemented in the meantime.
 
-** One frame for one purpose
-For simplicity, each frame should correspond to one task. This is useful for the following reasons:
+** Each frame dedicates to one purpose
+For simplicity, each frame should be dedicated to one task. This is useful for the following reasons:
 
 - Frames are visible and concrete.
 - Each frame can have a set of states as frame parameters.
