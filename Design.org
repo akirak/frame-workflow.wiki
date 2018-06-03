@@ -1,5 +1,7 @@
-* Design goals
+* Design Goals
 The goal of frame-workflow is to provide a framework to make your work (or possibly even life) flow flawlessly. At least it should provide effective help with that.
+
+This section describes features frame-workflow needs to implement to achieve the goal. It does not mean the current version has all of the features listed in here, but they will be implemented in the meantime.
 
 ** One frame for one purpose
 For simplicity, each frame should correspond to one task. This is useful for the following reasons:
@@ -8,13 +10,13 @@ For simplicity, each frame should correspond to one task. This is useful for the
 - Each frame can have a set of states as frame parameters.
 - Each frame can have a history of layout with winner-mode.
 
-frame-purpose lets you focus on particular things in frame-oriented workflow. frame-workflow should be integrated with it.
+Frame-purpose lets you focus on particular things in frame-oriented workflow. Frame-workflow should be integrated with it.
 
 ** Named workspaces
 This is a problem with EXWM and was solved by framegroups.el. Frame-workflow needs to reimplement most of framegroups. It may or may not need further enhancements for integration with EXWM.
 
 ** Per-frame actions
-frame-workflow allows you to define per-frame actions, and they can be persisted across sessions.
+Frame-workflow allows you to define per-frame actions, and they can be persisted across sessions.
 
 ** Optional stateful workflow
-Although each frame is usually responsible for a single task, it may sometimes be useful to maintain a micro state in it. Frame-workflow supports this feature. Each frame can have a state in a form of a frame parameter, and it can be used to indicate your task-specific work state. This is optional, and you don't have to explicitly define states for all of your task contexts.
+Although each frame is usually responsible for a single task, it may sometimes be useful to maintain a sub-state in it. Frame-workflow supports this feature. Each frame has an observer object that can hold user-defined states, and you can use the states to indicate your task-specific work status. A summary of the states is displayed on the mode line. This is optional, and you don't have to explicitly define states for all of your task contexts.
