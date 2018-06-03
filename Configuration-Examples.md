@@ -1,4 +1,6 @@
-# Prototypes
+# Deprecated
+
+This section is for an older version and deprecated.
 
 To configure your prototypes, set `frame-workflow-prototype-alist` variable using the customization interface or using `setq`. 
 
