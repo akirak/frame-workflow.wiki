@@ -1,3 +1,18 @@
+* Table of contents
+:PROPERTIES:
+:TOC:      this
+:END:
+  -  [[#introduction][Introduction]]
+  -  [[#exwm][EXWM]]
+  -  [[#framegroups][framegroups]]
+  -  [[#frame-purpose][frame-purpose]]
+  -  [[#stateel][state.el]]
+  -  [[#other-relevantsimilar-packages][Other relevant/similar packages]]
+    -  [[#eyebrowse][eyebrowse]]
+    -  [[#nameframe][nameframe]]
+    -  [[#bookmark][bookmark+]]
+
+* Introduction
 There are several packages related to workspace management in Emacs. To name a few, perspective.el, eyebrowse, and workgroups are such ones. Some of them seem to be useful, while others are not. They tackle one or two of the following problems: session persistence and multi-tasking.
 
 As for session persistence, desktop.el is a built-in mechanism for Emacs. There are other solutions such as [[https://github.com/tlh/workgroups.el][workgroups]] and [[https://github.com/pashinin/workgroups2][workgroups2]]. For simple use cases, desktop.el seems to work. It is not a perfect solution, and workgroups 1/2 may fill in the need for a more thorough persistence, but I have not looked into them.
@@ -30,3 +45,7 @@ It is not a comprehensive solution that can constitute an entire frame-oriented 
 ** [[https://github.com/wasamasa/eyebrowse][eyebrowse]]
 ** [[https://github.com/john2x/nameframe][nameframe]]
 ** [[https://www.emacswiki.org/emacs/BookmarkPlus][bookmark+]]
+
+# Local Variables:
+# before-save-hook: org-make-toc
+# End:
