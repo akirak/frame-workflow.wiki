@@ -1,26 +1,25 @@
-# Deprecated
+## Subjects
 
-This section is for an older version and deprecated.
+### Emacs Lisp
 
-To configure your prototypes, set `frame-workflow-prototype-alist` variable using the customization interface or using `setq`. 
-
-## Writing Emacs Lisp code (with frame-purpose)
+A frame for writing Emacs Lisp code.
 
 ```emacs-lisp
-(emacs-lisp :make-frame-function
-                 (frame-purpose-make-frame :modes
-                                           (quote emacs-lisp-mode))
-                 :actions nil)
+(frame-workflow-define-subject "emacs-lisp"
+  :make-frame '(frame-purpose-make-mode-frame 'emacs-lisp-mode))
 ```
 
-## Workspace for the web browser (EXWM)
+- Filter the buffer list with [frame-purpose.el](https://github.com/alphapapa/frame-purpose.el).
 
-This workspace automatically starts Firefox when it is created.
+### Web browsing on EXWM
+
+A frame for web browsing (using Firefox) in [EXWM](https://github.com/ch11ng/exwm/).
 
 ```emacs-lisp
-(web :init-form
-          (progn
-            (start-process-shell-command "firefox" nil "firefox")
-            (delete-other-windows)
-            nil))
+(frame-workflow-define-subject "web"
+  :layout '(progn
+             (start-process-shell-command "firefox" nil "firefox")
+             (delete-other-windows)))
 ```
+
+- Firefox is started when the frame is created.
