@@ -1,0 +1,76 @@
+#+title: Configuration Examples
+* Subjects
+   :PROPERTIES:
+   :CUSTOM_ID: subjects
+   :END:
+
+** Emacs Lisp
+    :PROPERTIES:
+    :CUSTOM_ID: emacs-lisp
+    :END:
+
+A frame for writing Emacs Lisp code.
+
+#+BEGIN_SRC emacs-lisp
+    (frame-workflow-define-subject "emacs-lisp"
+      :make-frame '(frame-purpose-make-mode-frame 'emacs-lisp-mode))
+#+END_SRC
+
+- Filter the buffer list with
+  [[https://github.com/alphapapa/frame-purpose.el][frame-purpose.el]].
+
+** Web browsing on EXWM
+    :PROPERTIES:
+    :CUSTOM_ID: web-browsing-on-exwm
+    :END:
+
+A frame for web browsing (using Firefox) in
+[[https://github.com/ch11ng/exwm/][EXWM]].
+
+#+BEGIN_SRC emacs-lisp
+    (frame-workflow-define-subject "web"
+      :layout '(progn
+                 (start-process-shell-command "firefox" nil "firefox")
+                 (delete-other-windows)))
+#+END_SRC
+
+- Firefox is started when the frame is created.
+
+* Modelines
+   :PROPERTIES:
+   :CUSTOM_ID: modelines
+   :END:
+
+Frame-workflow ships with a mode line configuration. If you use a
+different modeline framework like
+[[https://github.com/TheBB/spaceline][spaceline]], you may need to
+define a configuration.
+
+** Spaceline all the icons
+    :PROPERTIES:
+    :CUSTOM_ID: spaceline-all-the-icons
+    :END:
+
+This is a configuration for
+[[https://github.com/domtronn/spaceline-all-the-icons.el][spaceline-all-the-icons]].
+
+#+BEGIN_SRC emacs-lisp
+    (spaceline-define-segment frame-workflow
+        "The current frame-workflow subject."
+        (when-let ((subject (frame-workflow--frame-subject-name)))
+          (format "%s %s"
+                  (propertize (all-the-icons-octicon "browser" :v-adjust 0)
+                              'face `(:family ,(all-the-icons-octicon-family)
+                                              :height ,(spaceline-all-the-icons--height 1.1)
+                                              :inherit))
+                  (propertize subject 'face '(:height 0.8 :inherit))))
+        :tight t
+        :when (bound-and-true-p frame-workflow-mode))
+#+END_SRC
+
+To add this segment to your modeline, add the symbol to the call of
+=spaceline-all-the-icons-theme=:
+
+#+BEGIN_SRC emacs-lisp
+    (spaceline-all-the-icons-theme 'frame-workflow)
+#+END_SRC
