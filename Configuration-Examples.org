@@ -1,4 +1,15 @@
 #+title: Configuration Examples
+
+* Table of contents
+:PROPERTIES:
+:TOC:      this
+:END:
+  -  [[#subjects][Subjects]]
+    -  [[#emacs-lisp][Emacs Lisp]]
+    -  [[#web-browsing-on-exwm][Web browsing on EXWM]]
+  -  [[#modelines][Modelines]]
+    -  [[#spaceline-all-the-icons][Spaceline all the icons]]
+
 * Subjects
    :PROPERTIES:
    :CUSTOM_ID: subjects
@@ -74,3 +85,7 @@ To add this segment to your modeline, add the symbol to the call of
 #+BEGIN_SRC emacs-lisp
     (spaceline-all-the-icons-theme 'frame-workflow)
 #+END_SRC
+
+# Local Variables:
+# before-save-hook: org-make-toc
+# End:

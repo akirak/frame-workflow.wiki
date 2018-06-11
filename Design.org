@@ -1,3 +1,13 @@
+* Table of contents
+:PROPERTIES:
+:TOC:      this
+:END:
+  -  [[#design-goals][Design Goals]]
+    -  [[#each-frame-dedicates-to-one-purpose][Each frame dedicates to one purpose]]
+    -  [[#named-workspaces][Named workspaces]]
+    -  [[#per-frame-actions][Per-frame actions]]
+    -  [[#optional-stateful-workflow][Optional stateful workflow]]
+
 * Design Goals
 The goal of frame-workflow is to provide a framework to make your work (or possibly even life) flow flawlessly. At least it should provide effective help with that.
 
@@ -20,3 +30,7 @@ Frame-workflow allows you to define per-frame actions, and they can be persisted
 
 ** Optional stateful workflow
 Although each frame is usually responsible for a single task, it may sometimes be useful to maintain a sub-state in it. Frame-workflow supports this feature. Each frame has an observer object that can hold user-defined states, and you can use the states to indicate your task-specific work status. A summary of the states is displayed on the mode line. This is optional, and you don't have to explicitly define states for all of your task contexts.
+
+# Local Variables:
+# before-save-hook: org-make-toc
+# End:
